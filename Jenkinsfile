@@ -9,7 +9,7 @@ pipeline {
         KIWI_FILE = 'Fedora.kiwi'
         IMAGE_TYPE = 'iso'
         IMAGE_PROFILE = 'Workstation-Live'
-        IMAGE_VERSION = '45'
+        IMAGE_VERSION = '46'
         OUTPUT_DIR = 'outdir'
 
         B2_ENDPOINT = 'https://s3.eu-central-003.backblazeb2.com'
@@ -18,7 +18,7 @@ pipeline {
 
         // Must match the <source path="..."/> in
         // repositories/kernel-sp12in.xml.
-        KERNEL_SURFACE_REPO_URL = 'https://rpm.sayag.it/kernel-sp12in/fedora/45/aarch64'
+        KERNEL_SURFACE_REPO_URL = 'https://rpm.sayag.it/kernel-sp12in/fedora/46/aarch64'
 
         // awscli2 sends CRC32 checksums by default, which B2 rejects. Ask for
         // them only where the S3 API requires them.
@@ -41,7 +41,7 @@ spec:
     kubernetes.io/arch: arm64
   containers:
     - name: kiwi
-      image: fedora:44
+      image: fedora:45
       imagePullPolicy: Always
       command: [ 'sleep' ]
       args: [ 'infinity' ]
