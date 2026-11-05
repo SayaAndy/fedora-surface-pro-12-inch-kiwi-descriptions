@@ -15,9 +15,9 @@ I bought this device as I viewed it as a great Linux GNOME tablet, but after sev
 
 ## How to run
 
-**The compiled ISOs can be downloaded [here](https://dist.sayag.it/fedora/45/aarch64).**
+**The compiled ISOs can be downloaded [here](https://dist.sayag.it/fedora/46/aarch64).**
 
-This KIWI project is built mainly on the base of Fedora Workstation 45 (Pre-release) LiveCD ISO. Trying a stable version (the latest is Fedora 44 at the time of writing this) is possible, but not tested for now.
+This KIWI project is built mainly on the base of Fedora Workstation 46 (Pre-release) LiveCD ISO. Trying a stable version (the latest is Fedora 44 at the time of writing this) is possible, but not tested for now.
 
 If you want to compile this image manually, **the build arch must be `aarch64`**. It means that if you are on an `amd64` machine, you would have to use aarch64 instructions emulation tools like `binfmt`. Unfortunately, such a tool will drastically increase the compilation time.
 
