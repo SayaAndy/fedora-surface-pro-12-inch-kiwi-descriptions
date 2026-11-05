@@ -34,6 +34,19 @@ To build this on Fedora Linux:
 []$ sudo ./kiwi-build --kiwi-file=Fedora.kiwi --image-type=iso --image-profile=Workstation-Live --output-dir ./outdir
 ```
 
+### SELinux issues
+
+In the combo of kiwi-ng 11.1.1 and rpm 6.1.0 (latest versions in Fedora 45 by November 5th 2026), rpm runs %sysusers scriptlets through an exec content of rpm_script_t, and with kiwi.te having no such grant, the host enforcement denies the domain transition, resulting in `setup` pkg, and many more, not getting installed inside the build environment.
+
+To fix the issue, reproduce rpm_transition_script for the kiwi domain. There is a script to do exactly this in `selinux/` domain. Do this to proceed with ISO build:
+
+```bash
+cd selinux
+checkmodule -M -m -o kiwi-rpm-script.mod kiwi-rpm-script.te
+semodule_package -o kiwi-rpm-script.pp -m kiwi-rpm-script.mod
+sudo semodule -i kiwi-rpm-script.pp
+```
+
 ## Feature matrix
 
 | Hardware | State | Nuances |
