@@ -9,7 +9,6 @@
 		<namedCollection name="lxqt-desktop-environment"/>
 		<namedCollection name="lxqt-apps"/>
 		<namedCollection name="lxqt-media"/>
-		<namedCollection name="lxqt-l10n"/>
 		<!-- remove unneeded stuff for a lightweight system -->
 		<package name="wqy-microhei-fonts"/> <!-- compact CJK font -->
 		<ignore name="naver-nanum-gothic-fonts"/> <!-- Korean: replaced by above -->
