@@ -362,7 +362,7 @@ EOF
 Type=Application
 Name=Fedora Design Suite
 Comment=Learn about the creative tools included in Fedora Design Suite
-Exec=xdg-open https://fedoraproject.org/wiki/Design_Suite
+Exec=xdg-open https://docs.fedoraproject.org/en-US/design/design-suite/
 TryExec=xdg-open
 Icon=applications-graphics-symbolic
 Terminal=false
