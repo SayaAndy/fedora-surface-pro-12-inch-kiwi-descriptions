@@ -26,6 +26,11 @@ pipeline {
         // them only where the S3 API requires them.
         AWS_REQUEST_CHECKSUM_CALCULATION = 'when_required'
         AWS_RESPONSE_CHECKSUM_VALIDATION = 'when_required'
+
+        // Retry transient network/B2 errors instead of failing the push on
+        // the first i/o timeout.
+        AWS_RETRY_MODE = 'adaptive'
+        AWS_MAX_ATTEMPTS = '10'
     }
 
     stages {
@@ -114,17 +119,19 @@ spec:
         stage('Push Fedora Workstation Live ISO (ARM64)') {
             agent {
                 kubernetes {
-                    defaultContainer 's5cmd'
+                    defaultContainer 'awscli'
                     yaml """
 apiVersion: v1
 kind: Pod
 metadata:
   namespace: jenkins
 spec:
+  nodeSelector:
+    kubernetes.io/arch: arm64
   containers:
-    - name: s5cmd
-      image: peakcom/s5cmd:v2.3.0
-      imagePullPolicy: IfNotPresent
+    - name: awscli
+      image: fedora:45
+      imagePullPolicy: Always
       command: [ 'sleep' ]
       args: [ 'infinity' ]
       tty: true
@@ -136,7 +143,7 @@ spec:
                 }
             }
             steps {
-                container('s5cmd') {
+                container('awscli') {
                     unstash "fedora-workstation-live-iso-stash"
                     withCredentials([usernamePassword(
                         credentialsId: 'backblaze-b2-dist-iso',
@@ -145,6 +152,8 @@ spec:
                         sh '''
                             set -eux
 
+                            dnf --assumeyes install awscli2
+
                             cd "${OUTPUT_DIR}-build"
                             src="Fedora.aarch64-${IMAGE_VERSION}.iso"
                             moddate=$(date -r "${src}" -u +"%Y%m%d-%H%M%S")
@@ -152,9 +161,10 @@ spec:
                             mv "${src}" "${dst}"
                             ls -lh
 
-                            /s5cmd --endpoint-url "${B2_ENDPOINT}" --log debug cp \\
+                            aws s3 cp --endpoint-url "${B2_ENDPOINT}" \\
                                 --content-type "application/x-iso9660-image" \\
-                                --show-progress \\
+                                --cli-connect-timeout 60 \\
+                                --cli-read-timeout 120 \\
                                 "${dst}" \\
                                 "s3://${ISO_BUCKET}/fedora/${IMAGE_VERSION}/aarch64/${dst}"
                         '''
