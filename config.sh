@@ -503,8 +503,8 @@ find "/usr/lib/modules/$kver/dtb" -mindepth 1 \
 # /boot/dtb -> dtb-$kver is what grubby's 10-devicetree.install maintains, and
 # what the boot loader entry's devicetree path resolves through
 ln -sfn "dtb-$kver" /boot/dtb
-# Defer qcom_q6v5_pas past switch-root so the DSPs' auto_boot can actually find
-# their firmware; see the comments in the file for the full failure mode.
+# Load qcom_q6v5_pas in the initramfs and carry its DSP firmware there too;
+# see the comments in the file for the full failure modes both ways.
 install -Dm644 /tmp/SayaAndy/surface-pro-12-inch-linux-fedora/etc/dracut.conf.d/surface-pro-12-inch.conf \
     /etc/dracut.conf.d/surface-pro-12-inch.conf
 install -Dm644 /tmp/SayaAndy/surface-pro-12-inch-linux-fedora/etc/kernel/cmdline \
@@ -733,6 +733,15 @@ install -Dm755 /tmp/SayaAndy/surface-pro-12-inch-linux-fedora/usr/local/bin/surf
 install -Dm644 /tmp/SayaAndy/surface-pro-12-inch-linux-fedora/etc/systemd/system/surface-video-firmware.service \
 	/etc/systemd/system/surface-video-firmware.service
 systemctl enable surface-video-firmware.service
+
+# First boot applies preset policy (the image's machine-id is
+# uninitialized), and 99-default-disable.preset disables anything no earlier
+# preset enables. Without this file the two systemctl enable lines above are
+# undone before the units ever run: locally-enabled custom units live only
+# in /etc and no Fedora preset names them. Keep the filename earlier than
+# 99-default-disable.preset.
+install -Dm644 /tmp/SayaAndy/surface-pro-12-inch-linux-fedora/usr/lib/systemd/system-preset/90-surface-pro-12in.preset \
+	/usr/lib/systemd/system-preset/90-surface-pro-12in.preset
 
 install -Dm644 /tmp/SayaAndy/surface-pro-12-inch-linux-fedora/etc/systemd/logind.conf.d/60-surface-power-key.conf \
 	/etc/systemd/logind.conf.d/60-surface-power-key.conf

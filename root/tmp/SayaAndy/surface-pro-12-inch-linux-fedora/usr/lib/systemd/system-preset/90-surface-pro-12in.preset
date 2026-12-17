@@ -1,0 +1,10 @@
+# Surface Pro 12": custom units that are enabled in the image.
+#
+# On first boot systemd applies preset policy, and Fedora's
+# 99-default-disable.preset disables every unit that no earlier preset
+# enables. These units are enabled by config.sh with systemctl enable,
+# but that only creates /etc symlinks, which preset-all removes again
+# before the units get a chance to run. The filename sorts before
+# 99-default-disable.preset so these enables win.
+enable hexagonrpc.service
+enable surface-video-firmware.service
