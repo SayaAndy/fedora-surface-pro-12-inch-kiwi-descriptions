@@ -84,14 +84,16 @@ install_blob() {
 	log "installed ${FW_DIR}/${BLOB}"
 
 	# The driver only asks for its firmware while probing, so it has to be
-	# reloaded to pick this up. It refuses while a decode session holds it,
-	# which is why a failure here is only worth a note.
-	if lsmod | grep -q '^qcom_iris'; then
-		if modprobe -r qcom_iris 2>/dev/null && modprobe qcom_iris 2>/dev/null; then
-			log "reloaded qcom_iris"
-		else
-			log "could not reload qcom_iris; reboot to start using the firmware"
-		fi
+	# reloaded to pick this up. On a live boot the unit can run before udev
+	# coldplug has probed the codec, in which case there is nothing to
+	# unload and loading the module here is what triggers the probe with
+	# the blob now present. It refuses to unload while a decode session
+	# holds it, which is why a failure here is only worth a note.
+	modprobe -r qcom_iris 2>/dev/null || true
+	if modprobe qcom_iris 2>/dev/null; then
+		log "loaded qcom_iris"
+	else
+		log "could not reload qcom_iris; reboot to start using the firmware"
 	fi
 }
 
