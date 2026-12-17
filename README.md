@@ -72,7 +72,7 @@ sudo semodule -i kiwi-rpm-script.pp
 ## Compromises
 
 * No rescue vmlinuz.
-* No secure boot possible for this ISO for now, as the platform used is `efi` and not `uefi`.
+* No secure boot possible for this ISO for now.
 * No GRUB auto hidden menu. Trying to have the menu hidden results in system restarting after trying to boot it.
 * Hardware video encoding/decoding needs a firmware blob the image is not allowed to ship. The `qcom/vpu/vpu30_p1_s7.mbn` that `linux-firmware` provides is the same codec signed with Qualcomm's SecTools *test* key chain, which a retail Surface's TrustZone rejects -- `qcom_scm_pas_init_image()` fails and the kernel logs `qcom-iris aa00000.video-codec: error -22 initializing firmware`. The production-signed build exists only inside Microsoft's Surface driver package, which grants no redistribution right, so what ships here is the means and not the blob:
     * If you kept the Windows ARM64 partition, `surface-video-firmware.service` finds it on the first boot after install and copies `qcvss8380_pa.mbn` out of its DriverStore. Nothing to do.
