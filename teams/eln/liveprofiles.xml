@@ -2,15 +2,15 @@
 	<profiles>
 		<profile name="GNOME-Live" description="GNOME Live DVD">
 			<requires profile="GNOME-Desktop"/>
-			<requires profile="LiveInstall"/>
+			<requires profile="LiveInstall_Firefox"/>
 		</profile>
 		<profile name="KDE-Live" description="KDE Plasma Live DVD">
 			<requires profile="KDE-Desktop"/>
-			<requires profile="LiveInstall"/>
+			<requires profile="LiveInstall_Slitherer"/>
 		</profile>
 		<profile name="COSMIC-Live" description="COSMIC Live DVD">
 			<requires profile="COSMIC-Desktop"/>
-			<requires profile="LiveInstall"/>
+			<requires profile="LiveInstall_Slitherer"/>
 		</profile>
 	</profiles>
 </image>
