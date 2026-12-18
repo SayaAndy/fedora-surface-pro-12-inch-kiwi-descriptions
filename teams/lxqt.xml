@@ -2,7 +2,7 @@
 	<profiles>
 		<profile name="LXQt-Live" description="LXQt Spin Live DVD">
 			<requires profile="LXQt-Desktop"/>
-			<requires profile="LiveInstall"/>
+			<requires profile="LiveInstall_Slitherer"/>
 		</profile>
 		<profile name="LXQt-Disk" description="LXQt Spin Install Disk">
 			<requires profile="LXQt-Desktop"/>

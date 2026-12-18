@@ -2,7 +2,7 @@
 	<profiles>
 		<profile name="Workstation-Live" description="Workstation Edition Live DVD">
 			<requires profile="GNOME-Desktop"/>
-			<requires profile="LiveInstall"/>
+			<requires profile="LiveInstall_Firefox"/>
 		</profile>
 		<profile name="Workstation-Disk" description="Workstation Edition Install Disk">
 			<requires profile="GNOME-Desktop"/>

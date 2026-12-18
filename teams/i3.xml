@@ -2,7 +2,7 @@
 	<profiles>
 		<profile name="i3-Live" description="i3 Spin Live DVD">
 			<requires profile="i3-Desktop"/>
-			<requires profile="LiveInstall"/>
+			<requires profile="LiveInstall_Slitherer"/>
 		</profile>
 		<profile name="i3-Disk" description="i3 Spin Install Disk">
 			<requires profile="i3-Desktop"/>

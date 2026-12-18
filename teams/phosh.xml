@@ -2,7 +2,7 @@
 	<profiles>
 		<profile name="Phosh-Live" description="Phosh Spin Live DVD">
 			<requires profile="Phosh-Desktop"/>
-			<requires profile="LiveInstall"/>
+			<requires profile="LiveInstall_Slitherer"/>
 		</profile>
 		<profile name="Phosh-Disk" description="Phosh Spin Install Disk">
 			<requires profile="BootDiskCore"/>

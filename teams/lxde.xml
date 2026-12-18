@@ -2,7 +2,7 @@
 	<profiles>
 		<profile name="LXDE-Live" description="LXDE Spin Live DVD">
 			<requires profile="LXDE-Desktop"/>
-			<requires profile="LiveInstall"/>
+			<requires profile="LiveInstall_Slitherer"/>
 		</profile>
 		<profile name="LXDE-Disk" description="LXDE Spin Install Disk">
 			<requires profile="LXDE-Desktop"/>

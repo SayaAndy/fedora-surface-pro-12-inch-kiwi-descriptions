@@ -2,7 +2,7 @@
 	<profiles>
 		<profile name="COSMIC-Live" description="COSMIC Spin Live DVD">
 			<requires profile="COSMIC-Desktop"/>
-			<requires profile="LiveInstall"/>
+			<requires profile="LiveInstall_Slitherer"/>
 		</profile>
 		<profile name="COSMIC-Disk" description="COSMIC Spin Install Disk">
 			<requires profile="COSMIC-Desktop"/>

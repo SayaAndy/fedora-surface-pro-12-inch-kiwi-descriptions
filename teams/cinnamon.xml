@@ -2,7 +2,7 @@
 	<profiles>
 		<profile name="Cinnamon-Live" description="Cinnamon Spin Live DVD">
 			<requires profile="Cinnamon-Desktop"/>
-			<requires profile="LiveInstall"/>
+			<requires profile="LiveInstall_Slitherer"/>
 		</profile>
 		<profile name="Cinnamon-Disk" description="Cinnamon Spin Install Disk">
 			<requires profile="Cinnamon-Desktop"/>

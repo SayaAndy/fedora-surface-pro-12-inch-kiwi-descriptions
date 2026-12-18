@@ -5,7 +5,7 @@
 		</profile>
 		<profile name="Design_suite-Live" description="Design Suite Lab Live DVD">
 			<requires profile="DesignSuiteDesktop"/>
-			<requires profile="LiveInstall"/>
+			<requires profile="LiveInstall_Slitherer"/>
 		</profile>
 		<profile name="Design_suite-Disk" description="Design Suite Lab Install Disk">
 			<requires profile="DesignSuiteDesktop"/>

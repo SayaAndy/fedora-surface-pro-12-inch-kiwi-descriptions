@@ -8,7 +8,7 @@
 		</profile>
 		<profile name="Scientific_KDE-Live" description="Scientific KDE Lab Live DVD">
 			<requires profile="ScientificDesktop"/>
-			<requires profile="LiveInstall"/>
+			<requires profile="LiveInstall_Slitherer"/>
 		</profile>
 		<profile name="Scientific_KDE-Disk" description="Scientific KDE Lab Install Disk">
 			<requires profile="ScientificDesktop"/>

@@ -2,7 +2,7 @@
 	<profiles>
 		<profile name="KDE-Desktop-Live" description="KDE Plasma Desktop Spin Live DVD">
 			<requires profile="KDE-Desktop"/>
-			<requires profile="LiveInstall"/>
+			<requires profile="LiveInstall_Slitherer"/>
 		</profile>
 		<profile name="KDE-Desktop-Disk" description="KDE Plasma Desktop Spin Install Disk">
 			<requires profile="BootDiskCore"/>
@@ -10,7 +10,7 @@
 		</profile>
 		<profile name="KDE-Mobile-Live" description="KDE Plasma Mobile Spin Live DVD">
 			<requires profile="KDE-Mobile"/>
-			<requires profile="LiveInstall"/>
+			<requires profile="LiveInstall_Slitherer"/>
 		</profile>
 		<profile name="KDE-Mobile-Disk" description="KDE Plasma Mobile Spin Install Disk">
 			<requires profile="BootDiskCore"/>

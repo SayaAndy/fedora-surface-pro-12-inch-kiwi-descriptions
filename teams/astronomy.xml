@@ -5,7 +5,7 @@
 		</profile>
 		<profile name="Astronomy_KDE-Live" description="Astronomy KDE Lab Live DVD">
 			<requires profile="AstronomyDesktop"/>
-			<requires profile="LiveInstall"/>
+			<requires profile="LiveInstall_Slitherer"/>
 		</profile>
 		<profile name="Astronomy_KDE-Disk" description="Astronomy KDE Lab Install Disk">
 			<requires profile="AstronomyDesktop"/>

@@ -8,7 +8,7 @@
 		</profile>
 		<profile name="Python-Classroom-Live" description="Python Classroom Lab Live DVD">
 			<requires profile="PythonClassroomGNOMEDesktop"/>
-			<requires profile="LiveInstall"/>
+			<requires profile="LiveInstall_Firefox"/>
 		</profile>
 		<profile name="Python-Classroom-Disk" description="Python Classroom Lab Install Disk">
 			<requires profile="PythonClassroomGNOMEDesktop"/>

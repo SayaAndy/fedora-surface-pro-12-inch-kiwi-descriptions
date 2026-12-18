@@ -2,7 +2,7 @@
 	<profiles>
 		<profile name="MiracleWM-Live" description="MiracleWM Spin Live DVD">
 			<requires profile="MiracleWM-Desktop"/>
-			<requires profile="LiveInstall"/>
+			<requires profile="LiveInstall_Slitherer"/>
 		</profile>
 		<profile name="MiracleWM-Disk" description="MiracleWM Spin Install Disk">
 			<requires profile="BootDiskCore"/>

@@ -8,7 +8,7 @@
 		</profile>
 		<profile name="Games-Live" description="Games Lab Live DVD">
 			<requires profile="GamesDesktop"/>
-			<requires profile="LiveInstall"/>
+			<requires profile="LiveInstall_Slitherer"/>
 		</profile>
 		<profile name="Games-Disk" description="Games Lab Install Disk">
 			<requires profile="GamesDesktop"/>

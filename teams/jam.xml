@@ -5,7 +5,7 @@
 		</profile>
 		<profile name="Jam_KDE-Live" description="Jam KDE Lab Live DVD">
 			<requires profile="JamDesktop"/>
-			<requires profile="LiveInstall"/>
+			<requires profile="LiveInstall_Slitherer"/>
 		</profile>
 		<profile name="Jam_KDE-Disk" description="Jam KDE Lab Install Disk">
 			<requires profile="JamDesktop"/>

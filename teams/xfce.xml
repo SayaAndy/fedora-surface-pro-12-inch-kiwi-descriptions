@@ -2,7 +2,7 @@
 	<profiles>
 		<profile name="Xfce-Live" description="Xfce Spin Live DVD">
 			<requires profile="Xfce-Desktop"/>
-			<requires profile="LiveInstall"/>
+			<requires profile="LiveInstall_Slitherer"/>
 		</profile>
 		<profile name="Xfce-Disk" description="Xfce Spin Install Disk">
 			<requires profile="Xfce-Desktop"/>

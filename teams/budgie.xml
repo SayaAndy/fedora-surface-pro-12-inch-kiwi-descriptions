@@ -2,7 +2,7 @@
 	<profiles>
 		<profile name="Budgie-Live" description="Budgie Spin Live DVD">
 			<requires profile="Budgie-Desktop"/>
-			<requires profile="LiveInstall"/>
+			<requires profile="LiveInstall_Slitherer"/>
 		</profile>
 		<profile name="Budgie-Disk" description="Budgie Spin Install Disk">
 			<requires profile="Budgie-Desktop"/>

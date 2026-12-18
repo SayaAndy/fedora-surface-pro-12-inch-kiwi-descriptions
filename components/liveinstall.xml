@@ -4,6 +4,12 @@
 			<requires profile="BaseCommon"/>
 			<requires profile="BootCoreLive"/>
 		</profile>
+		<profile name="LiveInstall_Slitherer" description="Live Install ISO using Slitherer">
+			<requires profile="LiveInstall"/>
+		</profile>
+		<profile name="LiveInstall_Firefox" description="Live Install ISO using Firefox">
+			<requires profile="LiveInstall"/>
+		</profile>
 	</profiles>
 	<preferences profiles="LiveInstall" arch="x86_64">
 		<type image="iso"
@@ -66,5 +72,11 @@
 		<ignore name="device-mapper-multipath"/>
 		<ignore name="fcoe-utils"/>
 		<ignore name="gfs2-utils"/>
+	</packages>
+	<packages type="iso" patternType="plusRecommended" profiles="LiveInstall_Slitherer">
+		<package name="anaconda-webui-opener-slitherer"/>
+	</packages>
+	<packages type="iso" patternType="plusRecommended" profiles="LiveInstall_Firefox">
+		<package name="anaconda-webui-opener-firefox"/>
 	</packages>
 </image>

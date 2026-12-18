@@ -5,7 +5,7 @@
 		</profile>
 		<profile name="Security-Live" description="Security Lab Live DVD">
 			<requires profile="SecurityDesktop"/>
-			<requires profile="LiveInstall"/>
+			<requires profile="LiveInstall_Slitherer"/>
 		</profile>
 		<profile name="Security-Disk" description="Security Lab Install Disk">
 			<requires profile="SecurityDesktop"/>

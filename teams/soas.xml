@@ -2,7 +2,7 @@
 	<profiles>
 		<profile name="SoaS-Live" description="Sugar on a Stick Live DVD">
 			<requires profile="SoaS-Desktop"/>
-			<requires profile="LiveInstall"/>
+			<requires profile="LiveInstall_Slitherer"/>
 		</profile>
 		<profile name="SoaS-Disk" description="Sugar on a Stick Install Disk">
 			<requires profile="SoaS-Desktop"/>
