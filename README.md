@@ -19,6 +19,26 @@ I bought this device as I viewed it as a great Linux GNOME tablet, but after sev
 
 This KIWI project is built mainly on the base of Fedora Workstation 45 LiveCD ISO.
 
+### Boot menu
+
+The Live ISO boots through rEFInd instead of GRUB so the boot menu can be
+driven from the touchscreen (`enable_touch true`). rEFInd 0.14 has no device
+tree loader, so the entries boot a unified kernel image (UKI) built during the
+image build that embeds kernel-surface, the live initrd and
+`x1p42100-microsoft-sp12in.dtb`; the arm64 kernel's EFI stub picks the device
+tree up from the EFI configuration table systemd-stub installs. Each rEFInd
+entry passes the same kernel command line as the old GRUB menu, and all three
+original entries are kept (as three flat tiles; the GRUB default on the second
+entry, the media check, is preserved too):
+
+* Start Fedora
+* Test this media & start Fedora
+* Start Fedora in basic graphics mode
+
+The GRUB files are still present on the media for Ventoy loopback booting,
+which runs `/boot/grub2/grub.cfg` under its own GRUB. The installed system
+still uses GRUB.
+
 If you want to compile this image manually, **the build arch must be `aarch64`**. It means that if you are on an `amd64` machine, you would have to use aarch64 instructions emulation tools like `binfmt`. Unfortunately, such a tool will drastically increase the compilation time.
 
 To build this on Fedora Linux:

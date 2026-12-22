@@ -77,6 +77,13 @@ fi
 kiwi_status=$?
 set -e
 
+# Surface Pro 12": keep rEFInd/systemd-stub from writing to the ESP embedded
+# in the Live ISO. See surface-iso-postprocess.sh.
+if [ "${kiwi_status}" = "0" ] && [ "${image_type}" = "iso" ] && \
+   [ -x "${kiwibuild_scriptdir}/surface-iso-postprocess.sh" ]; then
+	"${kiwibuild_scriptdir}/surface-iso-postprocess.sh" "${output_dir}-build"
+fi
+
 if [ "${kiwi_status}" = "0" ] && [ -n "$image_release" ]; then
 	kiwi-ng ${debug} result bundle --bundle-format="${kiwi_bundle_format}" --target-dir "${output_dir}-build" --bundle-dir "${output_dir}" --id="${image_release}"
 fi
