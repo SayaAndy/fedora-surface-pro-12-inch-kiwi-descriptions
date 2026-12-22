@@ -681,6 +681,39 @@ printf '/usr/local/lib\n/usr/local/lib64\n' > /etc/ld.so.conf.d/surface-pro-12-i
 	ninja -v -C _build install
 )
 
+# Surface Pro 12": rEFInd (staged onto the ISO by
+# surface-editbootconfig.sh) has no device tree loader, so the Live ISO
+# boots a UKI instead: systemd-stub reads the device tree from the .dtb
+# section ukify embeds and installs it in the EFI configuration table
+# that the arm64 kernel EFI stub looks up. The UKI carries no .cmdline
+# section; each rEFInd menu entry passes the full command line as
+# LoadOptions, which systemd-stub honours while Secure Boot is off (and
+# it cannot be enabled for this unsigned kernel anyway).  Keeping the
+# command line out of the UKI is what lets the three menu entries share
+# one image and still reproduce the GRUB menu's options.
+#
+# kiwi runs editbootconfig before it creates the live initrd and has no
+# hook after, so the live initrd is built here with the same dracut
+# options and modules kiwi passes in
+# BootImageDracut.create_live_iso_boot_images (dmsquash flag + pollcdrom).
+# kver comes from the top of this script, dtb_src from the Surface Pro
+# 12" customisation block above.
+if [[ "$kiwi_profiles" == *"Live"* ]]; then
+	dnf install -y systemd-ukify systemd-boot-unsigned
+	dracut --verbose --reproducible --no-hostonly --no-hostonly-cmdline \
+		--force --add " dmsquash-live livenet pollcdrom " \
+		/tmp/surface-live-initrd.img "$kver"
+	ukify build \
+		--linux "/usr/lib/modules/$kver/vmlinuz" \
+		--initrd /tmp/surface-live-initrd.img \
+		--devicetree "$dtb_src" \
+		--uname "$kver" \
+		--os-release @/etc/os-release \
+		--efi-arch aa64 \
+		--output /boot/surface-live.efi
+	rm -f /tmp/surface-live-initrd.img
+fi
+
 # Remove exactly what got newly installed since the snapshot above (compilers,
 # -devel headers, alsatplg, and whatever they pulled in transitively). Anything
 # that was already installed before -- because some other team/desktop profile

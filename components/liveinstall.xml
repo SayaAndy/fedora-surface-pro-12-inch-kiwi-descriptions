@@ -20,6 +20,14 @@
 			fscreateoptions="-Efragments -C 1048576"
 			editbootconfig="surface-editbootconfig.sh"
 			>
+			<!-- Surface Pro 12": kiwi's live builder has no rEFInd
+			     backend (it coerces every non-systemd_boot ISO to
+			     grub2), so grub2 stays as the scaffolding that
+			     generates the loader tree and /boot/grub2/grub.cfg
+			     (also what Ventoy loopback boots). The EFI system
+			     partition payload itself is swapped for rEFInd by
+			     surface-editbootconfig.sh, for touchscreen boot-menu
+			     support. -->
 			<bootloader name="grub2" grub_template="grub-arm.cfg.iso-template" console="console" timeout="10"/>
 		</type>
 	</preferences>
@@ -35,6 +43,14 @@
 		<package name="dracut-live"/>
 		<package name="glibc-all-langpacks"/>
 		<package name="isomd5sum"/>
+		<!-- Surface Pro 12": the Live ISO's UEFI boot menu is rEFInd
+		     (touchscreen capable; see the bootloader comment above).
+		     This supplies /usr/share/rEFInd/refind/{refind_aa64.efi,
+		     drivers_aa64,icons} for surface-editbootconfig.sh to stage
+		     into the ISO's EFI system partition; the build does not run
+		     refind-install. rEFInd 0.14 has no device tree loader, so
+		     the entries boot a UKI built in config.sh. -->
+		<package name="rEFInd"/>
 		<!-- Surface Pro 12": no kernel package here at all. BootCoreLive's
 		     kernel-surface already carries every module, and its %posttrans
 		     kernel-install leaves the /boot vmlinuz that grub2's ISO kernel
